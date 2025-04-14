@@ -1,0 +1,115 @@
+<!-- Clear Vision Pro: About Page -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Clear Vision</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>Clear Vision</h1>
+        <p class="tagline">Empowering Vision Through AI</p>
+        <nav class="navbar">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="ocuscan.html">OcuScan</a></li>
+            <li><a href="oculingua.html">OcuLingua</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="about-hero">
+        <div class="container">
+          <h2>About Our Mission</h2>
+          <p>
+            Clear Vision was born out of a desire to improve access to eye care
+            using technology. We believe AI can bridge the gap between awareness
+            and diagnosis, especially in under-served communities.
+          </p>
+        </div>
+      </section>
+
+      <section class="team-section">
+        <div class="container">
+          <h2>Meet the Creators</h2>
+          <div class="grid">
+            <div class="card fade-in">
+              <h3>Akhil</h3>
+              <p>
+                Lead Developer and ML Engineer. Passionate about medical imaging
+                and AI ethics.
+              </p>
+            </div>
+            <div class="card fade-in">
+              <h3>Neha</h3>
+              <p>
+                Frontend & UX Specialist. Designed the Clear Vision interface
+                for usability and accessibility.
+              </p>
+            </div>
+            <div class="card fade-in">
+              <h3>Ravi</h3>
+              <p>
+                NLP and Backend Integrator. Created the OcuLingua system for
+                symptom understanding.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="impact">
+        <div class="container">
+          <h2>Our Impact</h2>
+          <p>
+            We’ve tested Clear Vision on real users and achieved over 90%
+            accuracy on sample images. With your support, we aim to reach rural
+            clinics and eye health camps worldwide.
+          </p>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="container">
+          <h2>Try It Yourself</h2>
+          <a href="ocuscan.html" class="btn">OcuScan</a>
+          <a href="oculingua.html" class="btn btn-secondary">OcuLingua</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 Clear Vision. Made with care and code.</p>
+      </div>
+    </footer>
+
+    <script>
+      const faders = document.querySelectorAll(".fade-in");
+      const appearOnScroll = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("appear");
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.3,
+          rootMargin: "0px 0px -100px 0px",
+        }
+      );
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+  </body>
+</html>

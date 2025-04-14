@@ -1,0 +1,95 @@
+<!-- Clear Vision Pro: OcuScan Page -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OcuScan - Clear Vision</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>Clear Vision</h1>
+        <p class="tagline">Empowering Vision Through AI</p>
+        <nav class="navbar">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="ocuscan.html" class="active">OcuScan</a></li>
+            <li><a href="oculingua.html">OcuLingua</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="scanner">
+        <div class="container">
+          <h2>OcuScan</h2>
+          <p>
+            Select the type of eye image to upload and receive predictions
+            instantly from our AI-powered model.
+          </p>
+
+          <div class="upload-section">
+            <div class="upload-box fade-in">
+              <h3>Upload Naked Eye Image</h3>
+              <input type="file" accept="image/*" />
+              <button class="btn">Scan Now</button>
+            </div>
+
+            <div class="upload-box fade-in">
+              <h3>Upload Fundus Image</h3>
+              <input type="file" accept="image/*" />
+              <button class="btn">Scan Now</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="instructions">
+        <div class="container">
+          <h2>Instructions for Best Results</h2>
+          <ul>
+            <li>Ensure good lighting and clear focus in uploaded images.</li>
+            <li>
+              For fundus scans, use a proper retina imaging tool if possible.
+            </li>
+            <li>
+              Our model returns possible diagnoses and a confidence score.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 Clear Vision. Your AI Eye Health Assistant.</p>
+      </div>
+    </footer>
+
+    <script>
+      const faders = document.querySelectorAll(".fade-in");
+      const appearOnScroll = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("appear");
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.3,
+          rootMargin: "0px 0px -100px 0px",
+        }
+      );
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+  </body>
+</html>

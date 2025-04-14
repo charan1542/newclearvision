@@ -1,0 +1,106 @@
+<!-- Clear Vision Pro: OcuLingua Page -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OcuLingua - Clear Vision</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>Clear Vision</h1>
+        <p class="tagline">Empowering Vision Through AI</p>
+        <nav class="navbar">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="ocuscan.html">OcuScan</a></li>
+            <li><a href="oculingua.html" class="active">OcuLingua</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="oculingua">
+        <div class="container">
+          <h2>OcuLingua</h2>
+          <p>
+            Use our AI-based symptom checker to receive an instant analysis.
+            Select your symptoms below:
+          </p>
+
+          <form class="symptom-form fade-in">
+            <label
+              ><input type="checkbox" name="symptom" value="redness" />
+              Redness</label
+            >
+            <label
+              ><input type="checkbox" name="symptom" value="itchiness" />
+              Itchiness</label
+            >
+            <label
+              ><input type="checkbox" name="symptom" value="blurred-vision" />
+              Blurred Vision</label
+            >
+            <label
+              ><input type="checkbox" name="symptom" value="dryness" />
+              Dryness</label
+            >
+            <label
+              ><input type="checkbox" name="symptom" value="pain" /> Pain or
+              Discomfort</label
+            >
+            <label
+              ><input type="checkbox" name="symptom" value="tearing" />
+              Excessive Tearing</label
+            >
+
+            <button type="submit" class="btn">Analyze Symptoms</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="tips">
+        <div class="container">
+          <h2>Tips for Accurate Results</h2>
+          <ul>
+            <li>Describe your symptoms honestly and accurately.</li>
+            <li>Use this tool as a first step before consulting a doctor.</li>
+            <li>Check multiple times if symptoms vary day to day.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 Clear Vision. Your virtual ophthalmologist.</p>
+      </div>
+    </footer>
+
+    <script>
+      const faders = document.querySelectorAll(".fade-in");
+      const appearOnScroll = new IntersectionObserver(
+        function (entries, observer) {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("appear");
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.3,
+          rootMargin: "0px 0px -100px 0px",
+        }
+      );
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+  </body>
+</html>

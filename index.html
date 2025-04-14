@@ -1,0 +1,151 @@
+<!-- Clear Vision Pro: Home Page -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clear Vision - Home</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>Clear Vision</h1>
+        <p class="tagline">Empowering Vision Through AI</p>
+        <nav class="navbar">
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="ocuscan.html">OcuScan</a></li>
+            <li><a href="oculingua.html">OcuLingua</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h2>Your AI-Powered Eye Health Assistant</h2>
+          <p>
+            Clear Vision uses cutting-edge machine learning and natural language
+            processing to provide quick and accurate eye disease detection from
+            images and symptoms.
+          </p>
+          <div class="cta-buttons">
+            <a href="ocuscan.html" class="btn">Scan Your Eyes</a>
+            <a href="oculingua.html" class="btn btn-secondary"
+              >Check Symptoms</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <h2>Why Choose Clear Vision?</h2>
+          <div class="grid">
+            <div class="card fade-in">
+              <h3>AI Image Detection</h3>
+              <p>
+                Upload naked eye or fundus images for real-time diagnosis using
+                advanced vision models.
+              </p>
+            </div>
+            <div class="card fade-in">
+              <h3>Smart Symptom Checker</h3>
+              <p>
+                Select symptoms and receive instant insights powered by our
+                custom NLP model.
+              </p>
+            </div>
+            <div class="card fade-in">
+              <h3>Secure & Private</h3>
+              <p>
+                Your data is processed securely and never shared. Trust,
+                security, and speed in one tool.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works">
+        <div class="container">
+          <h2>How It Works</h2>
+          <ol>
+            <li>
+              <strong>Step 1:</strong> Choose your input method - image or
+              symptoms.
+            </li>
+            <li>
+              <strong>Step 2:</strong> Upload an image or select symptoms from
+              the list.
+            </li>
+            <li>
+              <strong>Step 3:</strong> Get results with probable conditions and
+              next steps.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="container">
+          <h2>User Testimonials</h2>
+          <div class="testimonial-grid">
+            <div class="testimonial">
+              <p>
+                "Clear Vision helped me understand my eye irritation before I
+                could see a doctor. Highly recommend!"
+              </p>
+              <span>- Priya, 24</span>
+            </div>
+            <div class="testimonial">
+              <p>
+                "Super easy to use. I uploaded an eye image and got useful
+                feedback in seconds."
+              </p>
+              <span>- Rakesh, 32</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2025 Clear Vision. Built for better sight and smarter care.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Simple animation effect
+      const faders = document.querySelectorAll(".fade-in");
+      const appearOptions = {
+        threshold: 0.3,
+        rootMargin: "0px 0px -100px 0px",
+      };
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("appear");
+          observer.unobserve(entry.target);
+        });
+      },
+      appearOptions);
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+  </body>
+</html>
